@@ -4,6 +4,7 @@ import { promises as fs } from "fs";
 import { fileURLToPath } from "url";
 import * as path from "path";
 import process from "node:process";
+import { bundledDocs } from "./docs.js";
 
 const __filename = fileURLToPath(import.meta.url); // get the resolved path to the file
 const __dirname = path.dirname(__filename); // get the name of the directory
@@ -12,6 +13,13 @@ const resourcesPath = app.isPackaged
   ? process.resourcesPath
   : path.join(__dirname);
 console.log(resourcesPath);
+
+const bundledDocsDirectory = path.join(
+  __dirname,
+  "dist",
+  "resources",
+  "docs",
+);
 
 const packageInfo = JSON.parse(
   await fs.readFile(path.join(resourcesPath, "package.json"), "utf8"),
@@ -168,6 +176,32 @@ ipcMain.handle("read-file", async (_, filePath) => {
     console.error("Error reading file:", err);
     throw err;
   }
+});
+
+ipcMain.handle("read-bundled-doc-texts", async (event) => {
+  if (!mainWindow || event.sender !== mainWindow.webContents) {
+    throw new Error("Unexpected bundled-document request sender");
+  }
+
+  const entries = await Promise.all(
+    Object.entries(bundledDocs).map(async ([docName, relativePath]) => {
+      const filePath = path.resolve(bundledDocsDirectory, relativePath);
+      const relativeToDocs = path.relative(bundledDocsDirectory, filePath);
+      if (
+        relativeToDocs === ".." ||
+        relativeToDocs.startsWith(`..${path.sep}`) ||
+        path.isAbsolute(relativeToDocs)
+      ) {
+        throw new Error(
+          `Bundled document path escapes docs directory: ${relativePath}`,
+        );
+      }
+
+      return [docName, await fs.readFile(filePath, "utf8")];
+    }),
+  );
+
+  return Object.fromEntries(entries);
 });
 
 ipcMain.handle("dialog:openFile", handleFileOpen);

@@ -64,6 +64,10 @@ export default [
             dest: `${outputDir}`,
           },
           {
+            src: ["resources/docs"],
+            dest: `${outputDir}/resources`,
+          },
+          {
             src: [
               "vendor/oscd-editor-map-communication/dist/*.js",
               "vendor/oscd-editor-map-communication/dist/*.js.map",

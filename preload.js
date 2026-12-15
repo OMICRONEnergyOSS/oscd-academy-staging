@@ -14,6 +14,7 @@ contextBridge.exposeInMainWorld("electronAPI", {
     ipcRenderer.invoke("dialog:openFile");
   },
   readFile: (filePath) => ipcRenderer.invoke("read-file", filePath),
+  readBundledDocTexts: () => ipcRenderer.invoke("read-bundled-doc-texts"),
   onZoom: (callback) => {
     window.addEventListener("message", (event) => {
       if (event.data && event.data.type === "zoom") {

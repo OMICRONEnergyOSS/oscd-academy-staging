@@ -4,6 +4,7 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import process from "node:process";
 import { _electron as electron } from "playwright";
+import { bundledDocs } from "../docs.js";
 
 assert.ok(
   process.env.ELECTRON_APP_PATH,
@@ -72,6 +73,14 @@ try {
     null,
     { timeout: 60000 },
   );
+  await page.waitForFunction(
+    (names) => {
+      const docs = document.querySelector("oscd-shell")?.docs;
+      return names.every((name) => docs?.[name] instanceof XMLDocument);
+    },
+    Object.keys(bundledDocs),
+    { timeout: 60000 },
+  );
   assert.equal(
     await application.evaluate(({ BrowserWindow }) =>
       BrowserWindow.getAllWindows()[0].isVisible(),
@@ -124,6 +133,32 @@ try {
   );
   await page.evaluate(async () => {
     await document.querySelector("oscd-shell").updateComplete;
+  });
+  await page.evaluate(async () => {
+    const shell = document.querySelector("oscd-shell");
+    const removeIeds = shell.shadowRoot.querySelector("oscd-menu-remove-ieds");
+    removeIeds.reviewElement = shell.doc.documentElement;
+    await removeIeds.updateComplete;
+
+    const editors = shell._resolvedPlugins.editor.flatMap(
+      (entry) => entry.plugins ?? [entry],
+    );
+    const sourceEditor = editors.find(
+      (entry) => entry.name === "Source Editor",
+    );
+    if (!sourceEditor) throw new Error("Source Editor plugin was not found");
+    shell.selectedEditor = sourceEditor;
+    await shell.updateComplete;
+  });
+  await page.waitForFunction(() => {
+    const shell = document.querySelector("oscd-shell");
+    const removeIeds = shell.shadowRoot.querySelector("oscd-menu-remove-ieds");
+    const oldAce = removeIeds?.shadowRoot?.querySelector("oscd-ace-editor");
+    const source = shell.shadowRoot.querySelector(shell.selectedEditor.tagName);
+    const sourceAce = source?.shadowRoot?.querySelector("oscd-ace-editor");
+    return (
+      oldAce?.value?.includes("<SCL") && sourceAce?.value?.includes("<SCL")
+    );
   });
   assert.deepEqual(
     errors,

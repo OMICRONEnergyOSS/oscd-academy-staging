@@ -1,0 +1,21 @@
+// Map names in the shell's docs property to XML paths under resources/docs/.
+export const bundledDocs = {
+  "2003/SCL.xsd": "iec/xsd/2003/SCL.xsd",
+  "2007B/SCL.xsd": "iec/xsd/2007B/SCL.xsd",
+  "2007B4/SCL.xsd": "iec/xsd/2007B4/SCL.xsd",
+  "2007C5/SCL.xsd": "iec/xsd/2007C5/SCL.xsd",
+  "IEC_61850-7-2_2007A3.nsd": "iec/nsd/IEC_61850-7-2_2007A3.nsd",
+  "IEC_61850-7-2_2007B4.nsd": "iec/nsd/IEC_61850-7-2_2007B4.nsd",
+  "IEC_61850-7-2_2007B5.nsd": "iec/nsd/IEC_61850-7-2_2007B5.nsd",
+  "IEC_61850-7-2_2007B6.nsd": "iec/nsd/IEC_61850-7-2_2007B6.nsd",
+  "IEC_61850-7-3_2007A3.nsd": "iec/nsd/IEC_61850-7-3_2007A3.nsd",
+  "IEC_61850-7-3_2007B4.nsd": "iec/nsd/IEC_61850-7-3_2007B4.nsd",
+  "IEC_61850-7-3_2007B5.nsd": "iec/nsd/IEC_61850-7-3_2007B5.nsd",
+  "IEC_61850-7-3_2007B6.nsd": "iec/nsd/IEC_61850-7-3_2007B6.nsd",
+  "IEC_61850-7-4_2007A3.nsd": "iec/nsd/IEC_61850-7-4_2007A3.nsd",
+  "IEC_61850-7-4_2007B4.nsd": "iec/nsd/IEC_61850-7-4_2007B4.nsd",
+  "IEC_61850-7-4_2007B5.nsd": "iec/nsd/IEC_61850-7-4_2007B5.nsd",
+  "IEC_61850-7-4_2007B6.nsd": "iec/nsd/IEC_61850-7-4_2007B6.nsd",
+  "IEC_61850-8-1_2003.snsd": "iec/nsd/IEC_61850-8-1_2003.snsd",
+  "IEC_61850-8-1_2003A4.snsd": "iec/nsd/IEC_61850-8-1_2003A4.snsd",
+};

@@ -14,6 +14,15 @@ The browser app downloads its code and assets from GitHub Pages. GitHub and netw
 
 Plugin configuration lives in `plugins.js`. For an imported plugin, add its import and register its class with `oscdShell.registry` inside `loadPlugins`, then add an entry to the appropriate `menu`, `editor`, or `background` list in `oscdShell.plugins`. For a prebuilt plugin bundle, add an entry with a `src` path to that bundle under `plugins/`.
 
+## Bundled documents
+
+List well-formed XML documents in `docs.js`, mapping each name used
+in the shell's `docs` property to its path under `resources/docs/`. Documents
+load after startup; if any fail to load or parse, none are added. Existing docs
+take precedence when names collide. The Source Editor requires specific schema
+names such as `2007B4/SCL.xsd`. The shell may treat files with extensions such
+as `.scd` as editable documents.
+
 ## Releases
 
 The release workflow uses [Release Please](https://github.com/googleapis/release-please). Conventional Commits are used to prepare release pull requests; when one is merged, the workflow builds desktop installers on native Linux and Windows runners.
@@ -21,6 +30,14 @@ The release workflow uses [Release Please](https://github.com/googleapis/release
 The Continuous Deployment workflow uses the shared workflow to run `npm run bundle` and publish `dist/` to the `deploy` branch on every push to `main`. Configure GitHub Pages to **Deploy from a branch**, selecting **deploy** and **/(root)**. For manual deployment, `npm run deploy` publishes the same output to the same branch.
 
 The web bundle in `dist/` is also packaged into the desktop app. Electron build commands write unpacked apps and installers to `dist-electron/`, keeping desktop output separate from the web bundle.
+
+### IEC validation resources
+
+The XSD and NSD support files used by the Source Editor are IEC Code Components
+under the IEC Code Components EULA, not the Academy code's Apache-2.0 licence.
+Their licence and attribution notices are included in
+[`resources/docs/iec/`](resources/docs/iec/NOTICE.md) and copied into the
+distribution bundle. No IEC endorsement is implied.
 
 Desktop targets are Linux AppImage, `.deb`, and `.rpm` packages, plus Windows NSIS and `.msi` installers and a portable `.exe`. Both packaged apps must pass startup and local-file-opening smoke tests before any installers are uploaded to the [release assets](https://github.com/OMICRONEnergyOSS/oscd-academy/releases). Code signing is not provided.
 

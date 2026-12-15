@@ -51,6 +51,7 @@
     "files": [
       "main.js",
       "preload.js",
+      "docs.js",
       "dist/**/*",
       "build/icons/png/icon.png",
       "!dist/**/.git",
